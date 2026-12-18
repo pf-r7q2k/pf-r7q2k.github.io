@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>*{margin:0}</style>
+</head>
+<body>
+<title>Portföy Getiri Sonuçları — 01.10.2026 / 18.12.2026</title>
+<style>
+:root{
+  color-scheme: light;
+  --paper:#f3f4f2; --surface:#fbfcfa; --raise:#ffffff;
+  --ink:#14181a; --ink2:#46514f; --ink3:#78837f;
+  --rule:#dde0da; --rule2:#bcc2ba;
+  --accent:#12433f;
+  --up:#0e7346; --down:#b03a2b;
+  --s1:#2a78d6; --s2:#eb6834;
+  --upbg:rgba(14,115,70,.09); --downbg:rgba(176,58,43,.09);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --paper:#121413; --surface:#1a1c1b; --raise:#212423;
+    --ink:#eef1ed; --ink2:#b2bbb7; --ink3:#8a9490;
+    --rule:#2b2f2d; --rule2:#3f4542;
+    --accent:#7cc2b6;
+    --up:#35b078; --down:#e0705c;
+    --s1:#3987e5; --s2:#d95926;
+    --upbg:rgba(53,176,120,.12); --downbg:rgba(224,112,92,.12);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#121413; --surface:#1a1c1b; --raise:#212423;
+  --ink:#eef1ed; --ink2:#b2bbb7; --ink3:#8a9490;
+  --rule:#2b2f2d; --rule2:#3f4542;
+  --accent:#7cc2b6;
+  --up:#35b078; --down:#e0705c;
+  --s1:#3987e5; --s2:#d95926;
+  --upbg:rgba(53,176,120,.12); --downbg:rgba(224,112,92,.12);
+}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --paper:#f3f4f2; --surface:#fbfcfa; --raise:#ffffff;
+  --ink:#14181a; --ink2:#46514f; --ink3:#78837f;
+  --rule:#dde0da; --rule2:#bcc2ba;
+  --accent:#12433f;
+  --up:#0e7346; --down:#b03a2b;
+  --s1:#2a78d6; --s2:#eb6834;
+  --upbg:rgba(14,115,70,.09); --downbg:rgba(176,58,43,.09);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1200px; margin:0 auto; padding:0 24px 96px}
+.num{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* ---- masthead ---- */
+header.mast{border-top:3px solid var(--accent); margin-top:0; padding:34px 0 26px}
+.eyebrow{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); font-weight:650}
+h1{
+  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-weight:600; font-size:clamp(30px,4.6vw,46px); line-height:1.08;
+  letter-spacing:-.012em; margin:10px 0 0; text-wrap:balance; max-width:20ch;
+}
+
+/* ---- kpi ---- */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); margin:30px 0 0}
+.kpi{background:var(--surface); padding:16px 18px 15px}
+.kpi .k{font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink3); font-weight:600}
+.kpi .v{font-size:29px; line-height:1.15; margin-top:7px; letter-spacing:-.02em}
+.kpi .s{font-size:12.5px; color:var(--ink3); margin-top:3px}
+
+/* ---- sections ---- */
+section{margin-top:58px}
+h2{
+  font-family:Georgia,"Iowan Old Style",serif; font-weight:600;
+  font-size:23px; letter-spacing:-.008em; margin:0;
+  padding-bottom:9px; border-bottom:1.5px solid var(--rule2);
+  display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+h2 .tag{font-family:system-ui,sans-serif; font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink3); font-weight:600}
+.note{color:var(--ink2); font-size:13.5px; margin:12px 0 0; max-width:78ch}
+
+/* ---- chart ---- */
+.chartbox{position:relative; margin-top:20px; background:var(--surface); border:1px solid var(--rule); padding:16px 16px 8px}
+.legend{display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-bottom:10px}
+.lg{display:inline-flex; align-items:center; gap:7px; font-size:13px; color:var(--ink2)}
+.sw{width:14px; height:3px; border-radius:2px; display:inline-block}
+#chart{display:block; width:100%; cursor:crosshair; touch-action:pan-y}
+.tip{position:absolute; pointer-events:none; opacity:0; transition:opacity .1s;
+  background:var(--raise); border:1px solid var(--rule2); padding:9px 11px;
+  font-size:12.5px; min-width:150px; box-shadow:0 6px 20px rgba(0,0,0,.13); z-index:5}
+.tip .d{color:var(--ink3); font-size:11.5px; letter-spacing:.03em; margin-bottom:5px}
+.tip .r{display:flex; justify-content:space-between; gap:16px; line-height:1.7}
+.tip .r span:first-child{display:inline-flex; align-items:center; gap:6px; color:var(--ink2)}
+
+/* ---- month columns (screenshot replica) ---- */
+.scroller{overflow-x:auto; margin-top:20px; border:1px solid var(--rule2); background:var(--surface)}
+.cols{display:flex; align-items:stretch; min-width:min-content}
+.col{flex:0 0 auto; min-width:172px; border-right:1px solid var(--rule2); display:flex; flex-direction:column}
+.col:last-child{border-right:0}
+.ch{padding:8px 10px 7px; border-bottom:1px solid var(--rule2); background:var(--raise)}
+.ch .t{font-weight:650; font-size:13.5px; letter-spacing:-.005em}
+.ch .p{font-size:10.5px; color:var(--ink3); margin-top:1px; letter-spacing:.02em}
+.rows{flex:1 0 auto}
+.r{display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+   padding:3px 10px; font-size:13px; border-bottom:1px solid var(--rule)}
+.r .tk{font-weight:600; letter-spacing:.01em}
+.r .sub{display:block; font-size:9.5px; font-weight:400; color:var(--ink3); letter-spacing:.02em; margin-top:-2px}
+.r .vv{font-size:12.5px}
+.foot .r{background:var(--upbg); background:color-mix(in srgb, var(--accent) 7%, transparent); border-bottom:1px solid var(--rule)}
+.foot .r .tk{font-weight:600; font-size:12px; color:var(--ink2)}
+.foot .r.strong{background:color-mix(in srgb, var(--accent) 14%, transparent)}
+.foot .r.strong .tk{color:var(--ink); font-weight:700}
+.foot .r:last-child{border-bottom:0}
+
+/* ---- ledger ---- */
+table.led{width:100%; border-collapse:collapse; margin-top:18px; font-size:13.5px}
+table.led th{
+  text-align:right; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--ink3); font-weight:650; padding:0 8px 7px; border-bottom:1.5px solid var(--rule2); white-space:nowrap}
+table.led th:first-child,table.led td:first-child{text-align:left}
+table.led td{padding:5px 8px; border-bottom:1px solid var(--rule); white-space:nowrap; text-align:right}
+table.led tbody tr:hover{background:var(--raise)}
+.tk2{font-weight:650}
+.bar{position:relative; width:78px; height:9px; display:inline-block; vertical-align:middle}
+.bar i{position:absolute; top:0; height:9px; border-radius:2px}
+.bar .mid{position:absolute; left:50%; top:-2px; width:1px; height:13px; background:var(--rule2)}
+.hold{color:var(--ink3); font-size:11.5px; letter-spacing:.04em}
+
+.hint{font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink3);
+  margin-top:7px; display:flex; justify-content:flex-end; gap:6px; font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="mast">
+  <div class="eyebrow">Model Portföy · Borsa İstanbul</div>
+  <h1>Portföy Getiri Sonuçları</h1>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<section>
+  <h2>Birikimli Seyir <span class="tag" id="basetag"></span></h2>
+  <div class="chartbox">
+    <div class="legend">
+      <span class="lg"><i class="sw" style="background:var(--s1)"></i> Portföy</span>
+      <span class="lg"><i class="sw" style="background:var(--s2)"></i> BIST 100</span>
+    </div>
+    <svg id="chart" role="img" aria-label="Portföy ve BIST 100 endeksinin başlangıç=100 bazlı birikimli seyri"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Alt Dönem Sonuçları <span class="tag">Her işlem tarihi bir dönem sonu</span></h2>
+  <div class="scroller"><div class="cols" id="periods"></div></div>
+  <div class="hint" id="phint"></div>
+</section>
+
+<section>
+  <h2>İşlem Defteri <span class="tag">Alıştan satışa</span></h2>
+  <div style="overflow-x:auto"><table class="led" id="ledger"></table></div>
+</section>
+
+<section>
+  <h2>Hisse Bazında Toplam <span class="tag">Aynı hisse tek satırda</span></h2>
+  <div style="overflow-x:auto"><table class="led" id="ledger2"></table></div>
+</section>
+
+</div>
+
+<script>
+const DATA = {"start": "2026-10-01", "end": "2026-12-18", "nav": 90.25424489993097, "tret": -9.745755100069033, "bist": -7.844852509818379, "bist0": 11947.2001953125, "bist1": 11009.959960937502, "periods": [{"start": "2026-10-01", "end": "2026-10-02", "detail": [{"tic": "CEOEM", "ret": 0.7415323263784801, "w": 20.0, "p0": 18.8799991607666, "p1": 19.020000457763672}, {"tic": "CLEBI", "ret": 3.1746031746031855, "w": 20.0, "p0": 1323.0, "p1": 1365.0}, {"tic": "ESCOM", "ret": 6.698569887732231, "w": 20.0, "p0": 4.179999828338623, "p1": 4.460000038146973}, {"tic": "KTLEV", "ret": 3.6420436417657687, "w": 20.0, "p0": 9.609999656677246, "p1": 9.960000038146973}, {"tic": "TRMET", "ret": -5.212211348425866, "w": 20.0, "p0": 134.3000030517578, "p1": 127.30000305175781}], "pret": 1.8089075364107599, "simple": 1.8089075364107599, "bret": 2.5261132294904565, "dret": 0.0, "nav": 101.80890753641077}, {"start": "2026-10-02", "end": "2026-10-12", "detail": [{"tic": "CEOEM", "ret": 9.884327631544387, "w": 19.790317913066588, "p0": 19.020000457763672, "p1": 20.899999618530273}, {"tic": "SELEC", "ret": -1.3897299406391617, "w": 20.268286080509014, "p0": 82.75, "p1": 81.5999984741211}, {"tic": "ESCOM", "ret": -2.914800747287216, "w": 20.960556884391032, "p0": 4.460000038146973, "p1": 4.329999923706055}, {"tic": "KTLEV", "ret": -19.67871516706966, "w": 20.360113107922192, "p0": 9.960000038146973, "p1": 8.0}, {"tic": "TRMET", "ret": 7.855459356064731, "w": 18.62072601411117, "p0": 127.30000305175781, "p1": 137.3000030517578}], "pret": -1.4803581493238538, "simple": -1.4803581493238538, "bret": 0.13878683974202222, "dret": 0.0, "nav": 100.30177107695792}, {"start": "2026-10-12", "end": "2026-10-26", "detail": [{"tic": "CLEBI", "ret": -8.52655198204937, "w": 22.073220493309233, "p0": 1337.0, "p1": 1223.0}, {"tic": "SELEC", "ret": -10.661761165352635, "w": 20.28693087484728, "p0": 81.5999984741211, "p1": 72.9000015258789}, {"tic": "ESCOM", "ret": -21.709003126201733, "w": 20.655371896837217, "p0": 4.329999923706055, "p1": 3.390000104904175}, {"tic": "KTLEV", "ret": -49.12499785423279, "w": 16.59923253325218, "p0": 8.0, "p1": 4.070000171661377}, {"tic": "TRMET", "ret": -24.90896126545925, "w": 20.385244201754077, "p0": 137.3000030517578, "p1": 103.0999984741211}], "pret": -21.76122927580722, "simple": -21.76122927580722, "bret": -9.367356921571822, "dret": 0.0, "nav": 78.47487270520583}, {"start": "2026-10-26", "end": "2026-10-30", "detail": [{"tic": "KRPLS", "ret": 0.8363165565269615, "w": 25.807071975878326, "p0": 8.369999885559082, "p1": 8.4399995803833}, {"tic": "SELEC", "ret": -10.562420324371713, "w": 23.16496870979931, "p0": 72.9000015258789, "p1": 65.19999694824219}, {"tic": "ESCOM", "ret": 12.094390404855137, "w": 20.669159824904806, "p0": 3.390000104904175, "p1": 3.799999952316284}, {"tic": "KTLEV", "ret": 0.4914000020385556, "w": 10.793702187937933, "p0": 4.070000171661377, "p1": 4.090000152587891}, {"tic": "TRMET", "ret": 1.3579064467496682, "w": 19.565097301479632, "p0": 103.0999984741211, "p1": 104.5}], "pret": 0.5875723055195694, "simple": 0.5875723055195694, "bret": 0.43537276805794, "dret": 0.0, "nav": 78.93596932401336}, {"start": "2026-10-30", "end": "2026-11-06", "detail": [{"tic": "KRPLS", "ret": 14.691952445999611, "w": 25.870890603191807, "p0": 8.4399995803833, "p1": 9.680000305175781}, {"tic": "SELEC", "ret": 11.733131723843048, "w": 20.59716411460131, "p0": 65.19999694824219, "p1": 72.8499984741211}, {"tic": "CLEBI", "ret": 5.762711864406778, "w": 23.033629479753245, "p0": 1180.0, "p1": 1248.0}, {"tic": "KTLEV", "ret": 8.068457491309665, "w": 10.783382272875773, "p0": 4.090000152587891, "p1": 4.420000076293945}, {"tic": "TRMET", "ret": 4.40191241542689, "w": 19.714933529577877, "p0": 104.5, "p1": 109.0999984741211}], "pret": 9.282879762097114, "simple": 9.282879762097114, "bret": 1.5037473640755028, "dret": 0.0, "nav": 86.26350044540739}, {"start": "2026-11-06", "end": "2026-11-09", "detail": [{"tic": "KRPLS", "ret": -8.367772666118633, "w": 27.151397924874683, "p0": 9.680000305175781, "p1": 8.869999885559082}, {"tic": "SELEC", "ret": 0.9608848212747434, "w": 21.05897699771778, "p0": 72.8499984741211, "p1": 73.55000305175781}, {"tic": "YEOTK", "ret": 9.948540845560693, "w": 22.291681214494925, "p0": 23.31999969482422, "p1": 25.639999389648438}, {"tic": "KTLEV", "ret": 9.954752253972533, "w": 10.663550331998085, "p0": 4.420000076293945, "p1": 4.860000133514404}, {"tic": "TRMET", "ret": 2.566455628706521, "w": 18.83439353091453, "p0": 109.0999984741211, "p1": 111.9000015258789}], "pret": 1.6929886401812198, "simple": 1.6929886401812198, "bret": 1.3173551151073326, "dret": 0.0, "nav": 87.7239317085708}, {"start": "2026-11-09", "end": "2026-11-10", "detail": [{"tic": "KRPLS", "ret": 1.1274000311153776, "w": 24.4652369878502, "p0": 8.869999885559082, "p1": 8.970000267028809}, {"tic": "FORTE", "ret": 9.993753522816796, "w": 19.951768522904974, "p0": 80.05000305175781, "p1": 88.05000305175781}, {"tic": "YEOTK", "ret": 9.984404969699634, "w": 24.101345189098826, "p0": 25.639999389648438, "p1": 28.200000762939453}, {"tic": "KTLEV", "ret": 4.5267445297900055, "w": 11.52988077724103, "p0": 4.860000133514404, "p1": 5.079999923706055}, {"tic": "TUPRS", "ret": -1.5555555555555545, "w": 19.951768522904974, "p0": 337.5, "p1": 332.25}], "pret": 4.887694969545824, "simple": 4.887694969545824, "bret": 2.0039067263969867, "dret": 0.0, "nav": 92.01160990577843}, {"start": "2026-11-10", "end": "2026-11-11", "detail": [{"tic": "INDES", "ret": -9.92430841970876, "w": 23.588141663754982, "p0": 11.890000343322754, "p1": 10.710000038146973}, {"tic": "FORTE", "ret": -1.3628671618913235, "w": 20.92304449907016, "p0": 88.05000305175781, "p1": 86.8499984741211}, {"tic": "YEOTK", "ret": -0.709222544427357, "w": 25.27247939200132, "p0": 28.200000762939453, "p1": 28.0}, {"tic": "KTLEV", "ret": 9.842519832859198, "w": 11.490202952896755, "p0": 5.079999923706055, "p1": 5.579999923706055}, {"tic": "TUPRS", "ret": -0.3009781790820121, "w": 18.726131492276792, "p0": 332.25, "p1": 331.25}], "pret": -1.7307874184217549, "simple": -1.7307874184217549, "bret": -0.43371557233088387, "dret": 0.0, "nav": 90.41908453804191}, {"start": "2026-11-11", "end": "2026-12-02", "detail": [{"tic": "INDES", "ret": -22.502332762167608, "w": 21.621402244296764, "p0": 10.710000038146973, "p1": 8.300000190734863}, {"tic": "FORTE", "ret": -2.2452469574000378, "w": 21.001380446792393, "p0": 86.8499984741211, "p1": 84.9000015258789}, {"tic": "KMPUR", "ret": -17.182664504020718, "w": 25.535201322373798, "p0": 12.920000076293945, "p1": 10.699999809265137}, {"tic": "KTLEV", "ret": 45.519713200390896, "w": 12.843420768120996, "p0": 5.579999923706055, "p1": 8.119999885559082}, {"tic": "TUPRS", "ret": 4.6792452830188624, "w": 18.998595218416057, "p0": 331.25, "p1": 346.75}], "pret": -2.9892015406360963, "simple": -2.9892015406360963, "bret": -4.470118623797148, "dret": 0.0, "nav": 87.71627587000171}, {"start": "2026-12-02", "end": "2026-12-18", "detail": [{"tic": "INDES", "ret": -6.626508169828938, "w": 17.272388877880594, "p0": 8.300000190734863, "p1": 7.75}, {"tic": "FORTE", "ret": -7.5382819915828625, "w": 21.162435437430574, "p0": 84.9000015258789, "p1": 78.5}, {"tic": "KMPUR", "ret": -1.9626172139286746, "w": 21.799195228335726, "p0": 10.699999809265137, "p1": 10.489999771118164}, {"tic": "KTLEV", "ret": 35.59113773464999, "w": 19.26559657656864, "p0": 8.119999885559082, "p1": 11.010000228881836}, {"tic": "VBTYZ", "ret": -3.881808038291956, "w": 20.50038387978447, "p0": 17.260000228881836, "p1": 16.59000015258789}], "pret": 2.89338438591558, "simple": 2.89338438591558, "bret": -1.1726446781873845, "dret": 0.0, "nav": 90.25424489993097}], "trades": [{"tic": "CLEBI", "d0": "2026-10-01", "d1": "2026-10-02", "p0": 1323.0, "p1": 1365.0, "ret": 3.1746031746031855, "pnl": 0.6349206349206371, "decl0": "2026-10-01", "decl1": "2026-10-01"}, {"tic": "CEOEM", "d0": "2026-10-01", "d1": "2026-10-12", "p0": 18.8799991607666, "p1": 20.899999618530273, "ret": 10.69915544255593, "pnl": 2.1398310885111864, "decl0": "2026-10-01", "decl1": "2026-10-11"}, {"tic": "CLEBI", "d0": "2026-10-12", "d1": "2026-10-26", "p0": 1337.0, "p1": 1223.0, "ret": -8.52655198204937, "pnl": -1.705310396409874, "decl0": "2026-10-11", "decl1": "2026-10-25"}, {"tic": "ESCOM", "d0": "2026-10-01", "d1": "2026-10-30", "p0": 4.179999828338623, "p1": 3.799999952316284, "ret": -9.090906498275453, "pnl": -1.8181812996550906, "decl0": "2026-10-01", "decl1": "2026-10-29"}, {"tic": "CLEBI", "d0": "2026-10-30", "d1": "2026-11-06", "p0": 1180.0, "p1": 1248.0, "ret": 5.762711864406778, "pnl": 1.1525423728813555, "decl0": "2026-10-29", "decl1": "2026-11-05"}, {"tic": "TRMET", "d0": "2026-10-01", "d1": "2026-11-09", "p0": 134.3000030517578, "p1": 111.9000015258789, "ret": -16.67907745113467, "pnl": -3.3358154902269344, "decl0": "2026-10-01", "decl1": "2026-11-08"}, {"tic": "SELEC", "d0": "2026-10-02", "d1": "2026-11-09", "p0": 82.75, "p1": 73.55000305175781, "ret": -11.117821085489044, "pnl": -2.2235642170978087, "decl0": "2026-10-01", "decl1": "2026-11-08"}, {"tic": "KRPLS", "d0": "2026-10-26", "d1": "2026-11-10", "p0": 8.369999885559082, "p1": 8.970000267028809, "ret": 7.168463436957961, "pnl": 1.4336926873915923, "decl0": "2026-10-25", "decl1": "2026-11-09"}, {"tic": "YEOTK", "d0": "2026-11-06", "d1": "2026-11-11", "p0": 23.31999969482422, "p1": 28.0, "ret": 20.068612205919067, "pnl": 4.0137224411838135, "decl0": "2026-11-05", "decl1": "2026-11-10"}, {"tic": "TUPRS", "d0": "2026-11-09", "d1": "2026-12-02", "p0": 337.5, "p1": 346.75, "ret": 2.7407407407407325, "pnl": 0.5481481481481465, "decl0": "2026-11-08", "decl1": "2026-12-01"}, {"tic": "KTLEV", "d0": "2026-10-01", "d1": "2026-12-18", "p0": 9.609999656677246, "p1": 11.010000228881836, "ret": 14.568164643292558, "pnl": 2.9136329286585116, "decl0": "2026-10-01", "decl1": null}, {"tic": "FORTE", "d0": "2026-11-09", "d1": "2026-12-18", "p0": 80.05000305175781, "p1": 78.5, "ret": -1.9362935573601803, "pnl": -0.38725871147203605, "decl0": "2026-11-08", "decl1": null}, {"tic": "INDES", "d0": "2026-11-10", "d1": "2026-12-18", "p0": 11.890000343322754, "p1": 7.75, "ret": -34.81917766005546, "pnl": -6.963835532011092, "decl0": "2026-11-09", "decl1": null}, {"tic": "KMPUR", "d0": "2026-11-11", "d1": "2026-12-18", "p0": 12.920000076293945, "p1": 10.489999771118164, "ret": -18.80805178658186, "pnl": -3.7616103573163717, "decl0": "2026-11-10", "decl1": null}, {"tic": "VBTYZ", "d0": "2026-12-02", "d1": "2026-12-18", "p0": 17.260000228881836, "p1": 16.59000015258789, "ret": -3.881808038291956, "pnl": -0.7763616076583912, "decl0": "2026-12-01", "decl1": null}], "series": [{"d": "2026-10-01", "p": 100.0, "b": 100.0}, {"d": "2026-10-02", "p": 101.8089, "b": 102.5261}, {"d": "2026-10-05", "p": 99.2955, "b": 102.7036}, {"d": "2026-10-06", "p": 98.0681, "b": 104.1575}, {"d": "2026-10-07", "p": 95.7792, "b": 103.5749}, {"d": "2026-10-08", "p": 92.297, "b": 101.4706}, {"d": "2026-10-09", "p": 94.9724, "b": 102.2298}, {"d": "2026-10-12", "p": 100.3018, "b": 102.6684}, {"d": "2026-10-13", "p": 101.1153, "b": 101.7033}, {"d": "2026-10-14", "p": 96.8591, "b": 102.5403}, {"d": "2026-10-15", "p": 93.7861, "b": 101.4321}, {"d": "2026-10-16", "p": 91.3733, "b": 101.0295}, {"d": "2026-10-19", "p": 87.7632, "b": 98.1125}, {"d": "2026-10-20", "p": 84.1214, "b": 95.6718}, {"d": "2026-10-21", "p": 83.4888, "b": 98.7487}, {"d": "2026-10-22", "p": 80.8006, "b": 96.9022}, {"d": "2026-10-23", "p": 78.5435, "b": 93.9166}, {"d": "2026-10-26", "p": 78.4749, "b": 93.0511}, {"d": "2026-10-27", "p": 77.3206, "b": 93.344}, {"d": "2026-10-28", "p": 78.3628, "b": 93.3357}, {"d": "2026-10-30", "p": 78.936, "b": 93.4562}, {"d": "2026-11-02", "p": 74.1382, "b": 90.0596}, {"d": "2026-11-03", "p": 74.146, "b": 91.7512}, {"d": "2026-11-04", "p": 78.0891, "b": 92.2693}, {"d": "2026-11-05", "p": 82.4277, "b": 96.0736}, {"d": "2026-11-06", "p": 86.2635, "b": 94.8616}, {"d": "2026-11-09", "p": 87.7239, "b": 96.1112}, {"d": "2026-11-10", "p": 92.0116, "b": 98.0372}, {"d": "2026-11-11", "p": 90.4191, "b": 97.612}, {"d": "2026-11-12", "p": 88.9231, "b": 97.6497}, {"d": "2026-11-13", "p": 92.3336, "b": 98.8617}, {"d": "2026-11-16", "p": 94.6302, "b": 99.1262}, {"d": "2026-11-17", "p": 95.5815, "b": 99.1178}, {"d": "2026-11-18", "p": 96.0061, "b": 97.6045}, {"d": "2026-11-19", "p": 93.1329, "b": 96.0677}, {"d": "2026-11-20", "p": 90.5134, "b": 95.4207}, {"d": "2026-11-23", "p": 86.8073, "b": 93.1708}, {"d": "2026-11-24", "p": 84.8107, "b": 92.9456}, {"d": "2026-11-25", "p": 81.078, "b": 91.7864}, {"d": "2026-11-26", "p": 80.3444, "b": 89.1899}, {"d": "2026-11-27", "p": 82.587, "b": 89.9215}, {"d": "2026-11-30", "p": 85.3243, "b": 91.8793}, {"d": "2026-12-01", "p": 82.9938, "b": 91.6106}, {"d": "2026-12-02", "p": 87.7163, "b": 93.2486}, {"d": "2026-12-03", "p": 87.5768, "b": 92.9724}, {"d": "2026-12-04", "p": 88.373, "b": 91.136}, {"d": "2026-12-07", "p": 91.1995, "b": 91.4231}, {"d": "2026-12-08", "p": 89.8865, "b": 89.4971}, {"d": "2026-12-09", "p": 92.4441, "b": 89.2703}, {"d": "2026-12-10", "p": 92.4441, "b": 90.4999}, {"d": "2026-12-11", "p": 96.1878, "b": 90.7284}, {"d": "2026-12-14", "p": 94.9687, "b": 90.1969}, {"d": "2026-12-15", "p": 97.9697, "b": 91.1368}, {"d": "2026-12-16", "p": 96.3174, "b": 91.6007}, {"d": "2026-12-17", "p": 90.6683, "b": 89.626}, {"d": "2026-12-18", "p": 90.2542, "b": 92.1551}], "mev": 0.0};
+const $ = s => document.querySelector(s);
+const fmt = (v,d=2) => (v==null||isNaN(v)) ? '–' : v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn = (v,d=2) => (v>=0?'+':'−') + fmt(Math.abs(v),d);
+const cls = v => v>=0 ? 'up' : 'down';
+const dt  = s => { const [y,m,d]=s.split('-'); return d+'.'+m+'.'+y; };
+const dts = s => { const [y,m,d]=s.split('-'); return d+'.'+m; };
+
+/* ---------------- masthead + kpis ---------------- */
+const rel = DATA.tret - DATA.bist;
+$('#basetag').textContent = dt(DATA.start) + ' = 100';
+const kpis = [
+  ['Portföy getirisi', sgn(DATA.tret)+'%', `100 → ${fmt(DATA.nav)}`, cls(DATA.tret)],
+  ['BIST 100', sgn(DATA.bist)+'%', `${fmt(DATA.bist0,0)} → ${fmt(DATA.bist1,0)}`, cls(DATA.bist)],
+  ['Endekse göre', sgn(DATA.tret-DATA.bist)+' puan', DATA.tret<DATA.bist?'endeksin gerisinde':'endeksin önünde', cls(DATA.tret-DATA.bist)],
+  ['Pozisyon', DATA.trades.length, `${DATA.trades.filter(t=>t.ret>0).length} kârlı · %${fmt(100*DATA.trades.filter(t=>t.ret>0).length/DATA.trades.length,0)} isabet`, '']
+];
+$('#kpis').innerHTML = kpis.map(([k,v,s,c])=>
+  `<div class="kpi"><div class="k">${k}</div><div class="v num ${c}">${v}</div><div class="s num">${s}</div></div>`).join('');
+
+/* ---------------- chart ---------------- */
+const S = DATA.series;
+const tip = $('#tip'), svgEl = $('#chart');
+let geom = null;
+
+function draw(){
+  const W = svgEl.parentElement.clientWidth - 32;
+  const H = Math.max(240, Math.min(360, W*0.42));
+  const M = {t:14, r:66, b:26, l:44};
+  const iw = W-M.l-M.r, ih = H-M.t-M.b;
+  const vals = S.flatMap(p=>[p.p,p.b]).filter(Number.isFinite);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  lo = Math.floor((lo-3)/5)*5; hi = Math.ceil((hi+3)/5)*5;
+  const x = i => M.l + iw*i/(S.length-1);
+  const y = v => M.t + ih*(1-(v-lo)/(hi-lo));
+  geom = {x,y,W,H,M,iw,ih,lo,hi};
+
+  const ticks=[]; for(let v=lo; v<=hi; v+=(hi-lo>60?20:10)) ticks.push(v);
+  const grid = ticks.map(v=>`<line x1="${M.l}" x2="${M.l+iw}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"
+      stroke="var(--rule)" stroke-width="1"/>
+    <text x="${M.l-9}" y="${(y(v)+3.5).toFixed(1)}" text-anchor="end" font-size="10.5"
+      fill="var(--ink3)" font-family="ui-monospace,Menlo,monospace">${v}</text>`).join('');
+
+  // month ticks — skip labels that would collide, keep January (year marker) first
+  let last=''; const xt=[];
+  S.forEach((p,i)=>{ const m=p.d.slice(0,7); if(m!==last){ last=m; xt.push([i,p.d]); }});
+  const MN=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  let prevX = -1e9;
+  const xax = xt.map(([i,d])=>{
+    const mo = +d.slice(5,7), xi = x(i), jan = mo===1;
+    const txt = jan ? `Oca ${d.slice(2,4)}` : MN[mo-1];
+    const need = jan ? 52 : 40;
+    if (xi - prevX < need) return '';
+    prevX = xi;
+    return `<text x="${xi.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10.5"
+      fill="var(--ink3)"${jan?' font-weight="600"':''}>${txt}</text>`;
+  }).join('');
+
+  const path = k => 'M' + S.map((p,i)=>`${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join('L');
+  const base = `<line x1="${M.l}" x2="${M.l+iw}" y1="${y(100).toFixed(1)}" y2="${y(100).toFixed(1)}"
+      stroke="var(--rule2)" stroke-width="1" stroke-dasharray="3 3"/>`;
+  const end = S[S.length-1];
+  const lab = [{v:end.b,c:'var(--s2)',n:'BIST 100'},{v:end.p,c:'var(--s1)',n:'Portföy'}]
+    .sort((a,b)=>b.v-a.v).map(o=>({...o, ty:y(o.v)}));       // en yuksek deger once (en kucuk y)
+  const GAP = 30;
+  for (let i=1;i<lab.length;i++) if (lab[i].ty < lab[i-1].ty + GAP) lab[i].ty = lab[i-1].ty + GAP;
+  const over = lab[lab.length-1].ty - (M.t+ih-4);
+  if (over > 0) lab.forEach(o=>o.ty -= over);
+  const labels = lab.map(o=>
+    `<line x1="${M.l+iw}" x2="${M.l+iw+5}" y1="${y(o.v).toFixed(1)}" y2="${(o.ty+2).toFixed(1)}"
+       stroke="${o.c}" stroke-width="1"/>
+     <text x="${M.l+iw+8}" y="${(o.ty-1).toFixed(1)}" font-size="11" font-weight="600" fill="${o.c}">${o.n}</text>
+     <text x="${M.l+iw+8}" y="${(o.ty+12).toFixed(1)}" font-size="11.5" fill="${o.c}"
+       font-family="ui-monospace,Menlo,monospace">${fmt(o.v,1)}</text>`).join('');
+
+  svgEl.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svgEl.setAttribute('height',H);
+  svgEl.innerHTML = grid + base + xax
+    + `<path d="${path('b')}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"/>`
+    + `<path d="${path('p')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>`
+    + labels
+    + `<g id="cross" style="display:none">
+         <line id="cx" y1="${M.t}" y2="${M.t+ih}" stroke="var(--rule2)" stroke-width="1"/>
+         <circle id="cb" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>
+         <circle id="cp" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
+       </g>`;
+}
+function hover(ev){
+  if(!geom) return;
+  const r = svgEl.getBoundingClientRect();
+  const px = (ev.touches?ev.touches[0].clientX:ev.clientX) - r.left;
+  const sx = geom.W / r.width;
+  let i = Math.round((px*sx - geom.M.l)/geom.iw*(S.length-1));
+  i = Math.max(0, Math.min(S.length-1, i));
+  const p = S[i];
+  const g = svgEl.querySelector('#cross'); if(!g) return;
+  g.style.display='';
+  svgEl.querySelector('#cx').setAttribute('x1',geom.x(i)); svgEl.querySelector('#cx').setAttribute('x2',geom.x(i));
+  svgEl.querySelector('#cb').setAttribute('cx',geom.x(i)); svgEl.querySelector('#cb').setAttribute('cy',geom.y(p.b));
+  svgEl.querySelector('#cp').setAttribute('cx',geom.x(i)); svgEl.querySelector('#cp').setAttribute('cy',geom.y(p.p));
+  tip.style.opacity=1;
+  tip.innerHTML = `<div class="d num">${dt(p.d)}</div>`
+    + `<div class="r"><span><i class="sw" style="background:var(--s1)"></i>Portföy</span><b class="num">${fmt(p.p)}</b></div>`
+    + `<div class="r"><span><i class="sw" style="background:var(--s2)"></i>BIST 100</span><b class="num">${fmt(p.b)}</b></div>`;
+  const left = geom.x(i)/sx + 16;
+  tip.style.left = Math.min(left, r.width-tip.offsetWidth-4) + 'px';
+  tip.style.top  = (geom.M.t + 24) + 'px';
+}
+svgEl.addEventListener('mousemove',hover);
+svgEl.addEventListener('touchmove',hover,{passive:true});
+svgEl.addEventListener('mouseleave',()=>{tip.style.opacity=0; const g=svgEl.querySelector('#cross'); if(g)g.style.display='none';});
+draw(); addEventListener('resize',draw);
+
+/* ---------------- month columns ---------------- */
+function col(head, sub, rows, foot, wide){
+  return `<div class="col${wide?' wide':''}">
+    <div class="ch"><div class="t">${head}</div><div class="p num">${sub}</div></div>
+    <div class="rows">${rows}</div>
+    <div class="foot">${foot}</div></div>`;
+}
+const rowHTML = (tk,sub,val,c) =>
+  `<div class="r"><span class="tk">${tk}${sub?`<span class="sub num">${sub}</span>`:''}</span>`
+  + `<span class="vv num ${c||''}">${val}</span></div>`;
+
+/* ---------------- period columns ---------------- */
+$('#periods').innerHTML = DATA.periods.map(p=>{
+  const rows = p.detail.map(d=>rowHTML(d.tic,'',sgn(d.ret,2),cls(d.ret))).join('');
+  const foot = rowHTML('Dönem Getirisi','',sgn(p.pret,2),cls(p.pret)).replace('class="r"','class="r strong"')
+    + rowHTML('Portföy Değer','',fmt(p.nav,2),'')
+    + rowHTML('BIST 100 Getiri','',sgn(p.bret,2),cls(p.bret));
+  return col(`${dt(p.start).slice(0,5)} – ${dt(p.end).slice(0,5)}`, dt(p.end).slice(6), rows, foot);
+}).join('');
+
+$('#phint').textContent = DATA.periods.length + ' dönem · yatay kaydırın →';
+
+/* ---------------- ledger ---------------- */
+const maxAbs = Math.max(...DATA.trades.map(t=>Math.abs(t.ret)));
+const days = (a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const sorted = [...DATA.trades].sort((a,b)=>b.ret-a.ret);
+$('#ledger').innerHTML = `<thead><tr>
+   <th>Hisse</th><th>Alış seansı</th><th>Satış seansı</th><th>Gün</th><th>Alış ₺</th><th>Satış ₺</th>
+   <th>Getiri</th><th></th></tr></thead><tbody>`
+ + sorted.map(t=>{
+   const w = 38*Math.abs(t.ret)/maxAbs;
+   const bar = `<div class="bar"><i style="background:var(--${t.ret>=0?'up':'down'});`
+     + (t.ret>=0?`left:50%;width:${w}px`:`right:50%;width:${w}px`)+`"></i><span class="mid"></span></div>`;
+   return `<tr><td class="tk2">${t.tic}</td>
+     <td class="num hold"${t.decl0?` title="karar: ${dt(t.decl0)}"`:''}>${dt(t.d0)}</td>
+     <td class="num hold"${t.decl1?` title="karar: ${dt(t.decl1)}"`:''}>${dt(t.d1)}</td>
+     <td class="num hold">${days(t.d0,t.d1)}</td>
+     <td class="num">${fmt(t.p0, t.p0<20?3:2)}</td><td class="num">${fmt(t.p1, t.p1<20?3:2)}</td>
+     <td class="num ${cls(t.ret)}"><b>${sgn(t.ret)}%</b></td>
+     <td>${bar}</td></tr>`;
+ }).join('') + '</tbody>';
+
+/* ---------------- hisse bazında toplam ---------------- */
+const agg = new Map();
+DATA.trades.forEach(t=>{
+  const e = agg.get(t.tic) || {tic:t.tic, ret:0, n:0, gun:0, kar:0};
+  e.ret += t.ret; e.n += 1; e.gun += days(t.d0,t.d1); if(t.ret>0) e.kar += 1;
+  agg.set(t.tic, e);
+});
+const toplam = [...agg.values()].sort((a,b)=>b.ret-a.ret);
+const maxAbs2 = Math.max(...toplam.map(t=>Math.abs(t.ret)));
+$('#ledger2').innerHTML = `<thead><tr>
+   <th>Hisse</th><th>Pozisyon</th><th>Gün</th><th>Toplam getiri</th><th></th></tr></thead><tbody>`
+ + toplam.map(t=>{
+   const w = 38*Math.abs(t.ret)/maxAbs2;
+   const bar = `<div class="bar"><i style="background:var(--${t.ret>=0?'up':'down'});`
+     + (t.ret>=0?`left:50%;width:${w}px`:`right:50%;width:${w}px`)+`"></i><span class="mid"></span></div>`;
+   return `<tr><td class="tk2">${t.tic}</td>
+     <td class="num hold"${t.n>1?` title="${t.kar} kârlı · ${t.n-t.kar} zararlı"`:''}>${t.n}</td>
+     <td class="num hold">${t.gun}</td>
+     <td class="num ${cls(t.ret)}"><b>${sgn(t.ret)}%</b></td>
+     <td>${bar}</td></tr>`;
+ }).join('') + '</tbody>';
+
+</script>
+
+</body>
+</html>
+
+<style>
+.qs-footer{max-width:1200px;margin:0 auto;padding:28px 24px 64px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:12.5px;
+  color:#78837f;line-height:1.65;border-top:1px solid #dde0da}
+.qs-footer b{color:#46514f}
+@media (prefers-color-scheme:dark){.qs-footer{color:#8a9490;border-color:#2b2f2d}
+  .qs-footer b{color:#b2bbb7}}
+</style>
+<div class="qs-footer">
+<b>Son güncelleme:</b> 18.12.2026 23:39 (TSİ) (otomatik)
+</div>
